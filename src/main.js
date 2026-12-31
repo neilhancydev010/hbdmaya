@@ -32,6 +32,7 @@ async function replay(k) {
 }
 const snd = $('#sound'), paintSound = () => { snd.setAttribute('aria-pressed', soundOn()); snd.setAttribute('aria-label', soundOn() ? 'Mute sound' : 'Turn sound on'); }; snd.onclick = () => { setSound(!soundOn()); paintSound(); }; paintSound();
 addEventListener('pointerdown', wake, { once: true });
+$('#boot')?.remove();
 (async () => {
   document.body.dataset.scene = 'lock'; setDawn(0, 0); let ok = false; try { const p = sessionStorage.getItem('sky-phrase'); if (p) ok = await unlock(p); } catch {}
   if (!ok) await lock(); run();

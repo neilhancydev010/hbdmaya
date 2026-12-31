@@ -11,9 +11,10 @@
 </head>
 <body>
 <canvas id="sky" aria-hidden="true"></canvas>
-<main id="stage"></main>
+<main id="stage"><p id="boot" style="position:absolute;inset:0;display:grid;place-content:center;margin:0;padding:24px;text-align:center;background:#11153a;color:#f4ecff;font:20px/1.5 sans-serif">Waking up the cat…</p></main>
 <button id="sound" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5.5l10-2V16" /><circle cx="6.5" cy="18" r="2.7"/><circle cx="16.5" cy="16" r="2.7"/><path class="slash" d="M3 3l18 18"/></svg></button>
 <noscript>This book needs JavaScript turned on.</noscript>
+<script>addEventListener("error",e=>{const b=document.getElementById("boot");if(b)b.textContent="The book didn't load. Refresh, or go poke the person who made it."},true)</script>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>
