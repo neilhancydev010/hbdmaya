@@ -2,7 +2,7 @@ name: Publish
 on:
   push: { branches: [main] }
   workflow_dispatch:
-permissions: { contents: read, pages: write, id-token: write }
+permissions: { contents: read, pages: write, id-token: write, actions: read }
 concurrency: { group: pages, cancel-in-progress: true }
 jobs:
   ready: # pushes skip a draft story; "Run workflow" publishes it anyway, for a private look
@@ -33,5 +33,15 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: dist }
+      # If Pages is still set to "Deploy from a branch", GitHub also publishes the unbuilt code. Let that finish first so this one wins.
+      - if: github.event_name == 'push'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          for i in $(seq 40); do
+            s=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&event=dynamic" --jq '[.workflow_runs[]|select(.name=="pages build and deployment")|.status]|join(" ")' || true)
+            echo "branch publish: ${s:-none}"
+            if [ -z "$s" ]; then [ "$i" -ge 3 ] && break; elif [ -z "$(echo "$s" | sed 's/completed//g' | tr -d ' ')" ]; then break; fi
+            sleep 5
+          done
       - id: d
         uses: actions/deploy-pages@v4
