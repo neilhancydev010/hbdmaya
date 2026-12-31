@@ -2,11 +2,11 @@
 import { createRequire } from 'node:module'; import fs from 'node:fs'; import { preview } from 'vite';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const phrase = process.env.PHRASE || (fs.existsSync('content/phrase.txt') ? fs.readFileSync('content/phrase.txt', 'utf8').trim() : 'sample phrase for testing');
-const only = process.argv[2], q = process.argv[3] === 'flat' ? '?flat' : ''; const port = +process.env.PORT || 4179, dir = process.env.SHOTS || 'tests/shots/latest'; fs.mkdirSync(dir, { recursive: true });
+const only = process.argv[2], flat = process.argv[3] === 'flat', q = flat ? '?flat' : '?3d'; const port = +process.env.PORT || 4179, dir = process.env.SHOTS || 'tests/shots/latest'; fs.mkdirSync(dir, { recursive: true });
 const server = await preview({ preview: { port } }); const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }); let bad = 0, i = 0;
-for (const [name, o] of Object.entries({ phone: { viewport: { width: 390, height: 780 }, hasTouch: true, isMobile: true }, laptop: { viewport: { width: 1280, height: 760 } } })) {
+for (const [name, o] of Object.entries({ phone: { viewport: { width: 390, height: 780 }, hasTouch: true, isMobile: true }, laptop: { viewport: { width: 1280, height: 760 }, ...(+process.env.FROM === 16 && { reducedMotion: 'reduce' }) } })) { // the laptop cuts the cake with reduced motion, so both ways are covered
   if (only && only !== name) continue; const cx = await b.newContext(o), p = await cx.newPage(), errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));
-  const shots = new Set(), shot = async k => { if (shots.has(k)) return; shots.add(k); await p.screenshot({ path: `${dir}/${name}${q && '-flat'}-${String(shots.size).padStart(2, '0')}-${k}.png` }); };
+  const shots = new Set(), shot = async k => { if (shots.has(k)) return; shots.add(k); await p.screenshot({ path: `${dir}/${name}${flat ? '-flat' : ''}-${String(shots.size).padStart(2, '0')}-${k}.png` }); };
   const from = +process.env.FROM || 0, until = +process.env.UNTIL || 99; if (from) await p.addInitScript(s => { if (!localStorage.getItem('sky-place-2')) localStorage.setItem('sky-place-2', JSON.stringify({ step: s, page: 0 })); }, from);
   await p.goto(`http://localhost:${port}/${q}`); await p.waitForTimeout(900); await shot('lock'); await p.fill('#phrase', 'wrong guess'); await p.click('text=Open'); await p.waitForFunction(() => !document.querySelector('form button').disabled); if (!await p.locator('.lock').count()) throw 'wrong phrase opened it';
   await p.fill('#phrase', phrase.toUpperCase() + '! '); await p.click('text=Open'); await p.waitForSelector('.lock', { state: 'detached' }); let reloaded = false, idle = 0, prev = ''; const t0 = Date.now();

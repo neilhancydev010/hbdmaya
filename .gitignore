@@ -4,3 +4,4 @@ dist
 content/*
 !content/example.json
 tests/shots
+__pycache__

@@ -13,7 +13,7 @@ import { pairs } from './games/pairs.js';
 import { lamp } from './games/lamp.js';
 import { stack } from './games/stack.js';
 import { catchCat } from './games/catch.js';
-import { finale } from './finale/finale.js';
+import { finale, preload } from './finale/finale.js';
 import { home } from './home/home.js';
 
 const KEY = 'sky-place-2'; let place = { step: 0, page: 0, done: false }; try { place = { ...place, ...JSON.parse(localStorage.getItem(KEY)) }; } catch {}
@@ -26,7 +26,7 @@ const STEPS = [
   ['missing', () => interlude('terrace', [['happy', 'See? Beautiful. Now we just need the candles.'], ['curious', 'Candles? …what candles.'], ['excited', 'BYE']])], game('catch'), ['finale', () => finale()],
 ];
 async function run() {
-  while (place.step < STEPS.length) { const [id, fn] = STEPS[place.step]; document.body.dataset.scene = id; await clearStage(); await fn(place.page, true); save({ step: place.step + 1, page: 0 }); }
+  while (place.step < STEPS.length) { const [id, fn] = STEPS[place.step]; document.body.dataset.scene = id; if (place.step >= STEPS.length - 5) preload(); await clearStage(); await fn(place.page, true); save({ step: place.step + 1, page: 0 }); }
   save({ done: true }); showHome();
 }
 async function showHome() { document.body.dataset.scene = 'home'; setDawn(0); await clearStage(); home({ replay }); }

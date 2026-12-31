@@ -3,14 +3,17 @@ import { say, lines, drag, hold, wait, h, choose, hint, stage as host, clearStag
 import { fill } from '../lib/story.js';
 import { sfx } from '../lib/audio.js';
 import { flashback } from './flashback.js';
+import { makeCat } from '../art/cat.js';
 
-function has3D() { try { const g = document.createElement('canvas').getContext('webgl2'); g?.getExtension('WEBGL_lose_context')?.loseContext(); return !!g; } catch { return false; } }
+export const preload = () => { if (has3D()) import('./stage3d.js').then(m => m.preload()).catch(() => {}); };
+/** Real 3D hardware only: drawn in software it would crawl, and the illustrated version is lovelier than a slideshow. (?3d insists.) */
+function has3D() { const q = new URLSearchParams(location.search); if (q.has('flat')) return false; try { const g = document.createElement('canvas').getContext('webgl2'); if (!g) return false; const x = g.getExtension('WEBGL_debug_renderer_info'), soft = x && /swiftshader|llvmpipe|software|basic render/i.test(g.getParameter(x.UNMASKED_RENDERER_WEBGL)); g.getExtension('WEBGL_lose_context')?.loseContext(); return !soft || q.has('3d'); } catch { return false; } }
 export async function finale() {
   await clearStage(); const root = h('div', 'finale'); host().append(root); document.body.classList.add('no-sky');
-  let s;
-  if (has3D() && !new URLSearchParams(location.search).has('flat')) try { s = (await import('./stage3d.js')).createStage(root); } catch (e) { console.warn('3D unavailable, using the flat scene', e); root.replaceChildren(); }
+  let s; const veil = h('div', 'laying'); { const c = makeCat('curious', 'peek'); veil.append(c, h('p', '', 'Setting the table')); veil.append(h('span', 'laying-dots')); veil.setAttribute('role', 'status'); root.append(veil); }
+  if (has3D()) try { s = await (await import('./stage3d.js')).createStage(root); } catch (e) { console.warn('3D unavailable, using the flat scene', e); root.replaceChildren(veil); }
   if (!s) s = (await import('./stage2d.js')).createStage(root);
-  root.dataset.stage = s.flat ? 'flat' : '3d';
+  root.dataset.stage = s.flat ? 'flat' : '3d'; await s.ready?.(); to(veil, { opacity: 0, duration: calm ? 0 : .6 }).then(() => veil.remove());
   const him = fill('{him}'), her = fill('{her}'), cat = '{cat}';
   const beat = b => { root.dataset.beat = b; };
   try {
