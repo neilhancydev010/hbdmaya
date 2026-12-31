@@ -1,0 +1,13 @@
+{
+  "names": { "her": "Star", "him": "Moon" },
+  "hint": "this is only the sample book",
+  "opening": ["Hello again", "It’s your day"],
+  "stitch": { "photo": "TODO: photo", "caption": "caption" },
+  "chapters": [
+    { "title": "Chapter one", "scene": "stars", "time": "night", "pages": [ { "kind": "title", "text": ["Opening lines."] }, { "kind": "story", "title": "A story", "photo": "TODO: photo", "caption": "caption", "tilt": -3, "text": ["What happened."], "hidden": "The punchline.", "reveal": "flip", "tap": "Turn it over" } ] },
+    { "title": "Chapter two", "scene": "roofs", "time": "night", "pages": [ { "kind": "title", "text": ["Opening lines."] }, { "kind": "story", "title": "An incident", "text": ["Set it up."], "hidden": "The punchline.", "reveal": "pull", "tap": "Pull the tab" } ] },
+    { "title": "Chapter three", "scene": "lake", "time": "night", "pages": [ { "kind": "title", "text": ["Opening lines."] } ] },
+    { "title": "Chapter four", "scene": "dawn", "time": "dawn", "pages": [ { "kind": "title", "text": ["Opening lines."] }, { "kind": "letter", "title": "Dear {her},", "text": ["The letter."], "sign": "{him}" } ] }
+  ],
+  "extras": [ { "kind": "story", "title": "A memory added later", "text": ["It becomes a new star."] } ]
+}

@@ -1,0 +1,24 @@
+// Illustrated stand-in for phones without 3D. Same moves as stage3d.js, drawn flat.
+import gsap from 'gsap';
+import { to, wait, h } from '../lib/ui.js';
+import { makeCat } from '../cat/cat.js';
+export function createStage(host) {
+  const el = h('div', 'flat'); el.innerHTML = `<svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A table with a birthday cake">
+  <rect y="-400" width="400" height="920" fill="#262458"/><circle cx="70" cy="60" r="26" fill="#ffeecb"/><path d="M-400 210q120-70 260-20t260-20 280 30 300-20v400H-400z" fill="#3a3478"/>
+  <g class="him"><path d="M110 380q0-130 90-130t90 130z" fill="#23232f"/><path d="M175 255l25 60 25-60z" fill="#f3ede6"/><path d="M194 268h12l5 50-11 14-11-14z" fill="#4b2c56"/><g class="hd"><circle cx="200" cy="185" r="62" fill="#8a5636"/><path d="M136 180q-12-78 64-78t64 78q-12-34-32-38-10 14-26 4-16 14-30 0-26 2-40 34z" fill="#17131a"/><g fill="#1b1016"><circle cx="178" cy="185" r="6"/><circle cx="222" cy="185" r="6"/></g><path class="m smile" d="M180 208q20 18 40 0" stroke="#1b1016" stroke-width="4" fill="none" stroke-linecap="round"/><path class="m flat" d="M186 214h28" stroke="#1b1016" stroke-width="4" stroke-linecap="round"/><ellipse class="m open" cx="200" cy="214" rx="12" ry="11" fill="#4a1220"/><circle class="dab" cx="203" cy="197" r="8" fill="#dcc4fb"/></g></g>
+  <ellipse cx="200" cy="600" rx="330" ry="230" fill="#8d4f55"/><ellipse cx="200" cy="600" rx="260" ry="190" fill="#e9b8a6"/>
+  <g class="cake"><ellipse cx="180" cy="455" rx="96" ry="18" fill="#fbe9da"/><path d="M100 390v55q80 26 160 0v-55z" fill="#c9a9f2"/><ellipse cx="180" cy="390" rx="80" ry="20" fill="#dcc4fb"/><g class="cd">${[150, 180, 210].map(x => `<path d="M${x} 388v-34" stroke="#ffb38a" stroke-width="7"/><ellipse class="fl" cx="${x}" cy="343" rx="5" ry="10" fill="#ffd67a"/>`).join('')}</g><path class="l0" d="M180 390l-24 60" stroke="#fff" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/><path class="l1" d="M180 390l24 60" stroke="#fff" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/></g>
+  <g class="pl"><ellipse cx="330" cy="482" rx="46" ry="11" fill="#fdf0e4"/><path class="sl" d="M306 478v-30l48-8v38z" fill="#f0c48a"/><path class="sl" d="M304 450l52-12v-10l-52 12z" fill="#dcc4fb"/></g>
+  <g class="fk"><path d="M0 0v90" stroke="#dfe4f2" stroke-width="6" stroke-linecap="round"/><rect x="-14" y="-22" width="28" height="24" rx="4" fill="#f0c48a"/><rect x="-14" y="-26" width="28" height="8" rx="4" fill="#dcc4fb"/></g>
+  <circle class="ch" cx="190" cy="470" r="9" fill="#d3203f"/></svg>`; host.append(el);
+  const q = s => el.querySelector(s), all = s => [...el.querySelectorAll(s)], face = f => all('.m').forEach(m => m.style.display = m.classList.contains(f) ? '' : 'none');
+  const cat = makeCat('curious'); el.append(cat); gsap.set(cat, { left: '78%', bottom: '24%', width: 80 }); face('smile'); const hide = (...s) => s.forEach(x => q(x).style.display = 'none'), show = s => q(s).style.display = ''; hide('.dab', '.ch', '.fk'); all('.sl').forEach(e => e.style.display = 'none');
+  const fk = t => gsap.set('.fk', { x: 300 - 100 * t, y: 440 - 210 * t }), nod = v => to(q('.hd'), { ...v, duration: .16 });
+  return {
+    flat: true, async intro() { await wait(300); }, blow: t => gsap.set(all('.fl'), { scale: 1 - t, transformOrigin: '50% 100%' }), blown: () => all('.fl').forEach(e => e.remove()), async knifeOut() {}, async cutReady() {}, cut: (i, t) => q('.l' + i).setAttribute('stroke-dashoffset', 1 - t), async cutDone() {},
+    async serve() { all('.sl').forEach(e => e.style.display = ''); await wait(400); }, async forkUp() { show('.fk'); fk(0); face('open'); }, feed: t => fk(t * .8), async refuse() { face('flat'); for (const x of [10, -10, 8, 0]) await nod({ x }); face('smile'); }, async lower() { hide('.fk'); },
+    async offer() { show('.fk'); gsap.set('.fk', { x: 200, y: 260 }); await to('.fk', { y: 400, scale: 2.6, duration: 1.2 }); }, async herBite() { gsap.set('.fk', { scale: 1 }); hide('.fk'); await wait(500); }, openWide: () => face('open'), feedReal: fk, async hisBite() { hide('.fk'); show('.dab'); face('smile'); await wait(700); },
+    async paw() { cat.mood('smug'); await to(cat, { left: '84%', bottom: '10%', duration: .7 }); }, async stealPlate() { await to([q('.pl')], { x: 260, duration: .5 }); face('flat'); }, async stealFork() { await wait(300); }, async stealCake() { cat.mood('excited'); await to(cat, { left: '30%', bottom: '18%', duration: .5 }); show('.ch'); gsap.to(cat, { left: '130%', duration: .8 }); await to(q('.cake'), { x: 420, duration: .8 }); }, async stare() { await nod({ y: 8 }); await wait(700); await nod({ y: 0 }); },
+    async after() { cat.mood('asleep'); gsap.set(cat, { left: '48%', bottom: '16%', scaleX: 1.5 }); face('smile'); }, async upToStars() { await to(el, { y: '60%', duration: 1.5 }); }, destroy() { el.remove(); },
+  };
+}

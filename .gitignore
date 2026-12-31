@@ -1,0 +1,6 @@
+node_modules
+dist
+# Private originals. Only the encrypted vault is ever committed.
+content/*
+!content/example.json
+tests/shots
