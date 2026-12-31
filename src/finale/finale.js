@@ -14,7 +14,7 @@ export async function finale() {
   if (has3D()) try { s = await (await import('./stage3d.js')).createStage(root); } catch (e) { console.warn('3D unavailable, using the flat scene', e); root.replaceChildren(veil); }
   if (!s) s = (await import('./stage2d.js')).createStage(root);
   root.dataset.stage = s.flat ? 'flat' : '3d'; await s.ready?.(); to(veil, { opacity: 0, duration: calm ? 0 : .6 }).then(() => veil.remove());
-  const him = fill('{him}'), her = fill('{her}'), cat = '{cat}';
+  const him = fill('{him}'), her2 = fill('{her2}'), cat = '{cat}';
   const beat = b => { root.dataset.beat = b; };
   try {
     beat('intro'); await s.intro();
@@ -38,7 +38,7 @@ export async function finale() {
     beat('stare'); await s.stare(); await wait(700);
     beat('reply'); await choose(['i remember something… this same thing happened last year too lmfao'], 'choices her');
     beat('flashback'); await flashback(); await s.after();
-    beat('after'); await lines([[cat, 'zzz… stole one cake… got them together…', { mood: 'asleep' }], [cat, 'zzz… steal another… stay together forever… it’s science… zzz', { mood: 'asleep' }], [him, 'Wait. THAT’S why he does it?'], [him, 'Okay. He can have next year’s too.'], [him, 'And the one after that. I’ll be sitting right here.'], [him, `Happy birthday, ${her}.`]]);
+    beat('after'); await lines([[cat, 'zzz… stole one cake… got them together…', { mood: 'asleep' }], [cat, 'zzz… steal another… stay together forever… it’s science… zzz', { mood: 'asleep' }], [him, 'Wait. THAT’S why he does it?'], [him, 'Okay. He can have next year’s too.'], [him, 'And the one after that. I’ll be sitting right here.'], [him, `Happy birthday, ${her2}.`], [cat, fill('zzz… happy birthday, {her}… save me a slice… zzz'), { mood: 'asleep' }]]);
     beat('sky'); await s.upToStars(); await to(root, { opacity: 0, duration: calm ? 0 : 1.2 });
   } finally { s.destroy(); document.body.classList.remove('no-sky'); }
 }

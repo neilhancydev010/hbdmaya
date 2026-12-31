@@ -18,5 +18,6 @@ export async function photo(name) {
     return URL.createObjectURL(new Blob([await open(key, p)], { type: p.type }));
   })();
 }
-export const fill = t => t.replace(/\{(\w+)\}/g, (m, k) => story.names?.[k] ?? m);
+/** {her2} is her second name; a book with only one name uses that. */
+export const fill = t => t.replace(/\{(\w+)\}/g, (m, k) => (story.names?.[k] || (k === 'her2' && story.names?.her)) || m);
 export const isTodo = t => typeof t === 'string' && t.startsWith('TODO');
