@@ -1,0 +1,4 @@
+.kt .e, .kt .m { display: none }
+.kt[data-e=open] .e-open, .kt[data-e=wide] .e-wide, .kt[data-e=smug] .e-smug, .kt[data-e=sad] .e-sad, .kt[data-e=joy] .e-joy, .kt[data-e=shut] .e-shut, .kt[data-m=smile] .m-smile, .kt[data-m=open] .m-open, .kt[data-m=smug] .m-smug, .kt[data-m=sad] .m-sad, .kt[data-m=o] .m-o { display: inline }
+.kt .pup { transform: translate(var(--px, 0), var(--py, 0)); transition: transform .15s }
+.cat svg { display: block; width: 100%; overflow: visible } .ln { fill: none; stroke: #2a1320; stroke-width: 2.8; stroke-linecap: round }

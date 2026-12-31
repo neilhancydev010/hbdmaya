@@ -12,7 +12,7 @@ function sector(r0, r1, a0, a1, y, hgt, m) {
   const g = new T.ExtrudeGeometry(s, { depth: hgt, bevelEnabled: false, curveSegments: Math.max(8, (a1 - a0) / 5 | 0) }); g.rotateX(-Math.PI / 2);
   return mesh(g, m, [0, y, 0]);
 }
-const M = { sponge: mat('#f0c48a'), cream: mat('#fff3e4'), jam: mat('#d9476a', { roughness: .4 }), frost: mat('#c9a9f2', { roughness: .55 }), frostTop: mat('#dcc4fb', { roughness: .5 }), pipe: mat('#fff4e8', { roughness: .5 }), cherry: mat('#d3203f', { roughness: .22 }), stem: mat('#5b7a3a') };
+const M = { sponge: mat('#f0c48a'), cream: mat('#fff3e4'), jam: mat('#d9476a', { roughness: .4 }), frost: mat('#f0437c', { roughness: .5 }), frostTop: mat('#ff7aa5', { roughness: .45 }), pipe: mat('#fff4e8', { roughness: .5 }), cherry: mat('#d3203f', { roughness: .22 }), stem: mat('#5b7a3a') };
 const at = (r, a) => [Math.cos(rad(a)) * r, 0, -Math.sin(rad(a)) * r];
 export function cherry(s = 1) { const g = new T.Group(); g.add(mesh(ball(.13), M.cherry)); const st = mesh(new T.CylinderGeometry(.012, .012, .24, 6), M.stem, [.03, .19, 0]); st.rotation.z = -.3; g.add(st); g.scale.setScalar(s); return g; }
 function wedge(a0, a1) {
@@ -45,7 +45,7 @@ export function makeHim() {
   const torso = mesh(new T.CapsuleGeometry(.86, 1, 8, 24), coat, [0, .1, 0], [1.08, 1, .72]); g.add(torso);
   const shirt = mesh(ball(.62), white, [0, .72, .27], [.62, .85, .62]); g.add(shirt);
   for (const s of [-1, 1]) { const l = mesh(new T.BoxGeometry(.2, .85, .06), coat, [s * .29, .62, .61]); l.rotation.set(-.12, s * .3, s * -.34); g.add(l); g.add(mesh(ball(.34), coat, [s * .86, .72, 0])); }
-  const tie = mesh(new T.ConeGeometry(.12, .85, 4), '#4b2c56', [0, .52, .69], [1, 1, .35]); tie.rotation.x = -.06; g.add(tie, mesh(ball(.09, 10), '#4b2c56', [0, .98, .62]));
+  const tie = mesh(new T.ConeGeometry(.12, .85, 4), '#8f1741', [0, .52, .69], [1, 1, .35]); tie.rotation.x = -.06; g.add(tie, mesh(ball(.09, 10), '#8f1741', [0, .98, .62]));
   g.add(mesh(new T.CylinderGeometry(.25, .3, .4, 16), skin, [0, 1.18, 0]));
   const arms = [-1, 1].map(s => { // resting on the table
     const a = new T.Group(), from = new T.Vector3(s * .9, .62, .05), elbow = new T.Vector3(s * 1.12, -.08, .55), hand = new T.Vector3(s * .5, -.14, 1.3);
@@ -78,18 +78,23 @@ export function makeHim() {
 
 /* ---------- the thief ---------- */
 export function makeCat3D() {
-  const g = new T.Group(), fur = mat('#bd9cec', { roughness: .95 }), light = mat('#ede2ff'), pink = mat('#ff9cc4'), ink = mat('#180a36');
-  const body = mesh(ball(.46), fur, [0, .42, -.12], [.95, .95, 1.1]), belly = mesh(ball(.3), light, [0, .38, .2], [1, 1.1, .7]); g.add(body, belly);
-  const head = new T.Group(); head.position.set(0, 1.02, .1); g.add(head); head.add(mesh(ball(.43, 28), fur, [0, 0, 0], [1.08, .92, .92]));
-  for (const s of [-1, 1]) { const e = mesh(new T.ConeGeometry(.17, .34, 4), fur, [s * .28, .38, 0]); e.rotation.z = s * -.28; e.rotation.y = .78; const i = mesh(new T.ConeGeometry(.1, .22, 4), pink, [s * .27, .36, .06]); i.rotation.z = s * -.28; i.rotation.y = .78; head.add(e, i); }
-  const open = [-1, 1].map(s => { const e = new T.Group(); e.position.set(s * .17, .03, .37); e.add(mesh(ball(.078, 14), ink, [0, 0, 0], [.85, 1.1, .5])); const c = new T.Mesh(ball(.026, 8), new T.MeshBasicMaterial({ color: '#fff' })); c.position.set(-.02, .035, .04); e.add(c); head.add(e); return e; });
-  const shut = [-1, 1].map(s => { const e = mesh(new T.TorusGeometry(.065, .017, 6, 12, Math.PI), ink, [s * .17, .02, .39]); e.rotation.z = Math.PI; head.add(e); return e; });
-  head.add(mesh(ball(.12, 14), light, [-.07, -.13, .35], [1, .75, .6]), mesh(ball(.12, 14), light, [.07, -.13, .35], [1, .75, .6]), mesh(ball(.036, 8), pink, [0, -.06, .44]));
-  for (const s of [-1, 1]) for (const k of [-1, 0, 1]) { const w = mesh(new T.CylinderGeometry(.006, .006, .3, 4), light, [s * .32, -.1 + k * .05, .33]); w.rotation.z = Math.PI / 2 + s * k * .16; w.castShadow = false; head.add(w); }
-  const paws = [-1, 1].map(s => { const p = mesh(ball(.13, 14), light, [s * .2, .11, .32], [1, .8, 1.25]); g.add(p); return p; });
-  const tail = new T.Group(); tail.position.set(0, .3, -.5); g.add(tail);
-  tail.add(mesh(new T.TubeGeometry(new T.CatmullRomCurve3([[0, 0, 0], [.12, .1, -.3], [.3, .45, -.42], [.2, .8, -.35]].map(v => new T.Vector3(...v))), 18, .085, 10), fur), mesh(ball(.1, 12), light, [.2, .82, -.35]));
-  g.sleep = v => { open.forEach(e => e.visible = !v); shut.forEach(e => e.visible = v); }; g.sleep(false);
+  const g = new T.Group(), fur = mat('#f58a22', { roughness: .95 }), dark = mat('#cf5a17', { roughness: .95 }), light = mat('#fff0d8'), pink = mat('#ff7d96'), ink = mat('#2a1320', { roughness: .35 }), white = mat('#fffaf0', { roughness: .4 });
+  const body = mesh(ball(.46), fur, [0, .42, -.12], [1, .98, 1.12]), belly = mesh(ball(.31), light, [0, .38, .2], [1, 1.12, .7]); g.add(body, belly);
+  const head = new T.Group(); head.position.set(0, 1.02, .1); g.add(head); head.add(mesh(ball(.45, 32), fur, [0, 0, 0], [1.2, .95, .95]));
+  for (const s of [-1, 1]) { const e = mesh(new T.ConeGeometry(.19, .36, 24), fur, [s * .33, .36, -.02], [1, 1, .6]); e.rotation.z = s * -.32; const i = mesh(new T.ConeGeometry(.12, .24, 20), pink, [s * .325, .345, .075], [1, 1, .4]); i.rotation.z = s * -.32; head.add(e, i); }
+  for (const [x, l] of [[-.12, .1], [0, .15], [.12, .1]]) { const b = mesh(new T.CapsuleGeometry(.026, l, 4, 8), dark, [x, .3 - Math.abs(x) * .16, .325 - Math.abs(x) * .12]); b.rotation.x = -.72; head.add(b); }
+  for (const s of [-1, 1]) for (const y of [-.02, -.12]) { const b = mesh(new T.CapsuleGeometry(.022, .1, 4, 8), dark, [s * .475, y, .2]); b.rotation.set(0, s * .9, Math.PI / 2); head.add(b); }
+  for (const [y, r] of [[.42, .47], [.6, .43]]) for (const s of [-1, 1]) { const b = mesh(new T.TorusGeometry(r, .035, 8, 14, .7), dark, [0, y, -.12], [1, 1, 1]); b.rotation.set(Math.PI / 2, 0, s > 0 ? -.35 : Math.PI - .35); g.add(b); }
+  const open = [-1, 1].map(s => { const e = new T.Group(); e.position.set(s * .195, .03, .365); e.rotation.y = s * .32; e.add(mesh(ball(.115, 18), white, [0, 0, 0], [.95, 1.05, .45]), mesh(ball(.09, 18), ink, [-s * .012, -.005, .026], [.95, 1.05, .42])); const c = new T.Mesh(ball(.032, 10), new T.MeshBasicMaterial({ color: '#fff' })); c.position.set(-.03, .038, .062); e.add(c); head.add(e); return e; });
+  const shut = [-1, 1].map(s => { const e = mesh(new T.TorusGeometry(.085, .02, 6, 14, Math.PI), ink, [s * .2, .03, .4]); e.rotation.z = Math.PI; head.add(e); return e; });
+  head.add(mesh(ball(.13, 16), light, [-.08, -.14, .36], [1.05, .78, .6]), mesh(ball(.13, 16), light, [.08, -.14, .36], [1.05, .78, .6]), mesh(ball(.042, 10), mat('#e8476c'), [0, -.07, .455], [1.2, .85, .8]));
+  const fang = mesh(new T.ConeGeometry(.022, .06, 8), white, [.06, -.24, .43]); fang.rotation.x = Math.PI; head.add(fang);
+  for (const s of [-1, 1]) for (const k of [0, 1]) { const w = mesh(new T.CylinderGeometry(.006, .006, .34, 4), light, [s * .4, -.1 - k * .06, .33]); w.rotation.z = Math.PI / 2 + s * (k * .3 - .1); w.castShadow = false; head.add(w); }
+  const collar = mesh(new T.TorusGeometry(.27, .035, 8, 24), '#0f7c84', [0, .7, .06]); collar.rotation.x = Math.PI / 2 - .25; g.add(collar, mesh(ball(.062, 14), mat('#ffd34d', { roughness: .3 }), [0, .62, .34]));
+  const paws = [-1, 1].map(s => { const p = mesh(ball(.14, 16), light, [s * .2, .11, .32], [1, .8, 1.25]); g.add(p); return p; });
+  const tail = new T.Group(), path = new T.CatmullRomCurve3([[0, 0, 0], [.12, .1, -.3], [.3, .45, -.42], [.2, .8, -.35]].map(v => new T.Vector3(...v))); tail.position.set(0, .3, -.5); g.add(tail); tail.add(mesh(new T.TubeGeometry(path, 24, .095, 12), fur), mesh(ball(.115, 14), light, [.2, .82, -.35]));
+  for (const u of [.3, .5, .7]) { const r = mesh(new T.TorusGeometry(.082, .028, 8, 16), dark, path.getPoint(u).toArray()); r.lookAt(path.getPoint(u).add(path.getTangent(u))); tail.add(r); }
+  g.sleep = v => { open.forEach(e => e.visible = !v); shut.forEach(e => e.visible = v); collar.visible = !v; }; g.sleep(false);
   return Object.assign(g, { head, body, belly, paws, tail });
 }
 
@@ -98,7 +103,7 @@ const steel = () => mat('#dfe4f2', { metalness: .55, roughness: .28 });
 export function makeKnife() {
   const g = new T.Group(), s = new T.Shape(); s.moveTo(0, 0); s.quadraticCurveTo(-.06, .16, .12, .26); s.lineTo(1.75, .26); s.lineTo(1.75, 0); s.lineTo(0, 0);
   const geo = new T.ExtrudeGeometry(s, { depth: .025, bevelEnabled: false }); geo.translate(0, 0, -.012); g.add(mesh(geo, steel()));
-  const hd = mesh(new T.CapsuleGeometry(.085, .75, 6, 12), '#8a5cc4', [2.2, .14, 0]); hd.rotation.z = Math.PI / 2; g.add(hd); return g;
+  const hd = mesh(new T.CapsuleGeometry(.085, .75, 6, 12), '#0f7c84', [2.2, .14, 0]); hd.rotation.z = Math.PI / 2; g.add(hd); return g;
 }
 export function makeFork() { // tines point to -z
   const g = new T.Group(), m = steel(); const hd = mesh(new T.CapsuleGeometry(.035, 1.1, 4, 8), m, [0, 0, .75]); hd.rotation.x = Math.PI / 2; g.add(hd, mesh(new T.BoxGeometry(.24, .035, .2), m, [0, 0, .08]));

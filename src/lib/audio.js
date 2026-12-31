@@ -31,6 +31,7 @@ export const sfx = {
   star: i => box([392, 440, 494, 587, 659, 784, 880, 988, 1175][i % 9], 0, .16), win: () => [587, 740, 880, 1175].forEach((f, i) => box(f, i * .12, .15)),
   page: () => noise({ len: .38, vol: .22, from: 900, to: 3800 }), blow: () => noise({ len: .9, vol: .25, from: 1400, to: 500 }), cut: () => noise({ len: .18, vol: .2, from: 2600, to: 700 }),
   nom: () => [0, .16, .32].forEach(t => note(190, { t, len: .11, vol: .16, type: 'triangle', slide: 90 })), nope: () => { note(330, { len: .15, vol: .12, type: 'triangle' }); note(262, { t: .16, len: .24, vol: .12, type: 'triangle' }); },
+  jump: () => note(300, { len: .16, vol: .1, slide: 620 }), thud: () => note(130, { len: .16, vol: .22, type: 'triangle', slide: 70 }), click: () => { noise({ len: .05, vol: .5, from: 2600, to: 900 }); note(180, { len: .06, vol: .2, type: 'square' }); }, strike: () => { noise({ len: .28, vol: .35, from: 5200, to: 1500 }); noise({ t: .22, len: .5, vol: .16, from: 900, to: 400 }); },
   meow: () => note(540, { len: .5, vol: .1, type: 'triangle', slide: 340 }), zip: () => noise({ len: .22, vol: .3, from: 500, to: 5200 }), scratch: () => { noise({ len: .16, vol: .4, from: 3800, to: 500 }); noise({ t: .12, len: .2, vol: .35, from: 400, to: 3000 }); },
 };
 const rand = (a, b) => a + Math.random() * (b - a);

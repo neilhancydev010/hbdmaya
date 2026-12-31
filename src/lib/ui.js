@@ -1,6 +1,8 @@
 import gsap from 'gsap';
 import { fill } from './story.js';
 import { sfx } from './audio.js';
+import { makeCat } from '../art/cat.js';
+import { art } from '../art/scenes.js';
 export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const $ = (s, r = document) => r.querySelector(s);
 export const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -14,11 +16,12 @@ export async function clearStage() { const s = stage(); if (s.children.length) a
 export const once = (el, ev) => new Promise(r => el.addEventListener(ev, r, { once: true }));
 
 /** One line of dialogue. First tap finishes the typing, second tap moves on. */
-export function say(who, text, { onStart } = {}) {
-  text = fill(text);
+export function say(who, text, { onStart, mood = 'talking' } = {}) {
+  text = fill(text); const isCat = who === '{cat}'; who = fill(who);
   return new Promise(done => {
     const catcher = button('', 'talk-catch'); catcher.setAttribute('aria-label', 'Continue');
     const box = h('div', 'talk' + (who ? '' : ' bare'));
+    if (isCat) { const f = makeCat(mood, 'peek'); f.classList.add('talk-face'); box.classList.add('with-face'); box.append(f); }
     if (who) box.append(h('b', '', who));
     const p = h('p'), next = h('span', 'talk-next');
     const ghost = h('span', 'ghost', text), live = h('span', 'live');
@@ -33,6 +36,11 @@ export function say(who, text, { onStart } = {}) {
   });
 }
 export async function lines(list) { for (const [who, text, o] of list) await say(who, text, o); }
+
+/** Paper label with a picture, as on a matchbox. */
+export function label(pic, name, tag = 'div') { const e = h(tag, 'label'); if (tag === 'button') e.type = 'button'; const f = h('span', 'label-art'); f.innerHTML = art(pic); e.append(f); if (name) e.append(h('span', 'label-name', name)); return e; }
+/** Runs a game, offering a way past it if she's been at it a while. */
+export async function playGame(fn, after = 25000) { let t; const b = button('Skip this game', 'btn plain skip'); const out = new Promise(r => { b.onclick = r; t = setTimeout(() => document.body.append(b), after); }); try { await Promise.race([fn(), out.then(() => { document.querySelectorAll('.hint,.pad,.talk-catch').forEach(e => e.remove()); })]); } finally { clearTimeout(t); b.remove(); } }
 
 /** A visible instruction that grows more obvious if nothing happens. Returns a remover. */
 export function hint(text, icon = '') {

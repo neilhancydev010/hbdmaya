@@ -1,13 +1,203 @@
 {
-  "names": { "her": "Star", "him": "Moon" },
-  "hint": "this is only the sample book",
-  "opening": ["Hello again", "It’s your day"],
-  "stitch": { "photo": "TODO: photo", "caption": "caption" },
-  "chapters": [
-    { "title": "Chapter one", "scene": "stars", "time": "night", "pages": [ { "kind": "title", "text": ["Opening lines."] }, { "kind": "story", "title": "A story", "photo": "TODO: photo", "caption": "caption", "tilt": -3, "text": ["What happened."], "hidden": "The punchline.", "reveal": "flip", "tap": "Turn it over" } ] },
-    { "title": "Chapter two", "scene": "roofs", "time": "night", "pages": [ { "kind": "title", "text": ["Opening lines."] }, { "kind": "story", "title": "An incident", "text": ["Set it up."], "hidden": "The punchline.", "reveal": "pull", "tap": "Pull the tab" } ] },
-    { "title": "Chapter three", "scene": "lake", "time": "night", "pages": [ { "kind": "title", "text": ["Opening lines."] } ] },
-    { "title": "Chapter four", "scene": "dawn", "time": "dawn", "pages": [ { "kind": "title", "text": ["Opening lines."] }, { "kind": "letter", "title": "Dear {her},", "text": ["The letter."], "sign": "{him}" } ] }
-  ],
-  "extras": [ { "kind": "story", "title": "A memory added later", "text": ["It becomes a new star."] } ]
+ "names": {
+  "her": "Star",
+  "him": "Moon",
+  "cat": "Laddoo"
+ },
+ "hint": "this is only the sample book",
+ "opening": [
+  "Hello again",
+  "It’s your day"
+ ],
+ "stitch": {
+  "photo": "",
+  "caption": ""
+ },
+ "chapters": [
+  {
+   "title": "Chapter: stars",
+   "pic": "stars",
+   "time": "night",
+   "tint": "sea",
+   "sub": "One line about it.",
+   "pages": [
+    {
+     "scene": "lamplighter",
+     "text": [
+      "What happens on this page."
+     ]
+    },
+    {
+     "scene": "strange",
+     "text": [
+      "What happens on this page."
+     ],
+     "tap": "Tap me",
+     "hidden": "The punchline."
+    },
+    {
+     "scene": "jokes",
+     "text": [
+      "What happens on this page."
+     ],
+     "tap": "Tap me",
+     "hidden": "The punchline."
+    }
+   ]
+  },
+  {
+   "title": "Chapter: friends",
+   "pic": "friends",
+   "time": "night",
+   "tint": "teal",
+   "sub": "One line about it.",
+   "pages": [
+    {
+     "scene": "postman",
+     "text": [
+      "What happens on this page."
+     ]
+    },
+    {
+     "scene": "letters",
+     "text": [
+      "What happens on this page."
+     ],
+     "tap": "Tap me",
+     "hidden": "The punchline."
+    }
+   ]
+  },
+  {
+   "title": "Chapter: cat",
+   "pic": "cat",
+   "time": "night",
+   "tint": "brick",
+   "sub": "One line about it.",
+   "pages": [
+    {
+     "scene": "evidence",
+     "text": [
+      "What happens on this page."
+     ]
+    },
+    {
+     "scene": "gallery",
+     "caption": "Suspect one",
+     "tilt": -3,
+     "text": [
+      "What happens on this page."
+     ]
+    },
+    {
+     "scene": "gallery2",
+     "caption": "Suspect two",
+     "tilt": 3,
+     "text": [
+      "What happens on this page."
+     ],
+     "tap": "Tap me",
+     "hidden": "The punchline."
+    },
+    {
+     "scene": "evidence",
+     "text": [
+      "What happens on this page."
+     ],
+     "tap": "Tap me",
+     "hidden": "The punchline."
+    }
+   ]
+  },
+  {
+   "title": "Chapter: power",
+   "pic": "power",
+   "time": "night",
+   "tint": "deep",
+   "sub": "One line about it.",
+   "pages": [
+    {
+     "scene": "blackout",
+     "text": [
+      "What happens on this page."
+     ],
+     "tap": "Tap me",
+     "hidden": "The punchline."
+    },
+    {
+     "scene": "dark",
+     "text": [
+      "What happens on this page."
+     ]
+    }
+   ],
+   "after": [
+    {
+     "scene": "close",
+     "text": [
+      "What happens on this page."
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Chapter: orbit",
+   "pic": "orbit",
+   "time": "dawn",
+   "tint": "gold",
+   "sub": "One line about it.",
+   "pages": [
+    {
+     "scene": "sunrise",
+     "text": [
+      "What happens on this page."
+     ],
+     "tap": "Tap me",
+     "hidden": "The punchline."
+    },
+    {
+     "scene": "sign",
+     "text": [
+      "What happens on this page."
+     ]
+    },
+    {
+     "scene": "letter",
+     "kind": "letter",
+     "title": "Dear {her},",
+     "text": [
+      "What happens on this page."
+     ],
+     "sign": "yours, {him}"
+    }
+   ]
+  },
+  {
+   "title": "Chapter: cake",
+   "pic": "cake",
+   "time": "night",
+   "tint": "pink",
+   "sub": "One line about it.",
+   "pages": [
+    {
+     "scene": "confess",
+     "time": "dawn",
+     "text": [
+      "What happens on this page."
+     ],
+     "tap": "Tap me",
+     "hidden": "The punchline."
+    }
+   ]
+  }
+ ],
+ "extras": [
+  {
+   "scene": "terrace",
+   "title": "A memory added later",
+   "text": [
+    "It becomes a new label on the shelf."
+   ]
+  }
+ ]
 }

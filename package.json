@@ -14,13 +14,13 @@
     "test": "node tests/all.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/baloo-2": "^6.0.2",
+    "@fontsource/kalam": "^6.0.0",
+    "@fontsource/modak": "^6.0.0",
     "gsap": "^3.15.1",
     "three": "^0.188.0"
   },
   "devDependencies": {
-    "@fontsource-variable/grandstander": "^6.0.2",
-    "@fontsource-variable/literata": "^6.0.3",
-    "@fontsource/patrick-hand": "^6.0.2",
     "vite": "^8.4.6"
   }
 }

@@ -7,26 +7,26 @@ export function createStage(host) {
   const R = new T.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   let ratio = Math.min(devicePixelRatio || 1, 2); R.setPixelRatio(ratio); R.shadowMap.enabled = true; R.shadowMap.type = T.PCFShadowMap;
   R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.12; host.append(R.domElement); R.domElement.setAttribute('aria-label', 'A candlelit table with a birthday cake'); R.domElement.setAttribute('role', 'img');
-  const S = new T.Scene(); S.background = new T.Color('#1c1c4a'); S.fog = new T.Fog('#2c2858', 11, 30);
+  const S = new T.Scene(); S.background = new T.Color('#0c3247'); S.fog = new T.Fog('#12495f', 11, 30);
   const cam = new T.PerspectiveCamera(50, 1, .1, 80), eye = { x: 0, y: 3.75, z: 5.5, tx: 0, ty: 1.25, tz: -1.1, bob: 0 };
 
   /* light */
-  S.add(new T.HemisphereLight('#a99cf0', '#6a4260', 1.25));
+  S.add(new T.HemisphereLight('#a9d8dc', '#7a3a4c', 1.25));
   const key = new T.DirectionalLight('#ffe0bd', 2.1); key.position.set(-3.5, 7, 4.5); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, far: 18 }); key.shadow.bias = -.0008; key.shadow.normalBias = .03; S.add(key);
   const glow = new T.PointLight('#ffb566', 14, 9, 1.7); glow.position.set(0, 2, .1); S.add(glow);
-  const back = new T.PointLight('#9a7cff', 22, 14, 1.6); back.position.set(2.5, 4, -6); S.add(back);
+  const back = new T.PointLight('#35c2c0', 22, 14, 1.6); back.position.set(2.5, 4, -6); S.add(back);
 
   /* place: a rooftop table under paper hills */
-  const table = K.mesh(new T.CylinderGeometry(3.5, 3.4, .22, 72), '#8d4f55', [0, -.21, 0]); S.add(table);
-  const cloth = K.mesh(new T.CylinderGeometry(2.55, 2.55, .015, 64), '#e9b8a6', [0, -.092, 0]); S.add(cloth);
+  const table = K.mesh(new T.CylinderGeometry(3.5, 3.4, .22, 72), '#a81c4c', [0, -.21, 0]); S.add(table);
+  const cloth = K.mesh(new T.CylinderGeometry(2.55, 2.55, .015, 64), '#ffc46b', [0, -.092, 0]); S.add(cloth);
   const ridge = (z, y, col, seed, amp) => { const s = new T.Shape(); s.moveTo(-22, -9); for (let i = 0; i <= 60; i++) { const x = -22 + i * 44 / 60; s.lineTo(x, y + Math.sin(x * .42 + seed) * amp + Math.sin(x * .93 + seed * 2) * amp * .45); } s.lineTo(22, -9); const m = new T.Mesh(new T.ShapeGeometry(s), new T.MeshBasicMaterial({ color: col, fog: false })); m.position.z = z; S.add(m); };
-  ridge(-20, 1.6, '#433a83', 1, 1.2); ridge(-16, .3, '#352f70', 3.4, .9); ridge(-12, -1.2, '#28265c', 5.1, .7);
+  ridge(-20, 1.6, '#1a6d7c', 1, 1.2); ridge(-16, .3, '#12566a', 3.4, .9); ridge(-12, -1.2, '#0f4356', 5.1, .7);
   const moon = new T.Mesh(new T.CircleGeometry(1.25, 40), new T.MeshBasicMaterial({ color: '#ffeecb', fog: false })); moon.position.set(-5.2, 7.6, -22); S.add(moon);
   const sg = new T.BufferGeometry(), sp = []; for (let i = 0; i < 500; i++) { const a = rand(-1.5, 1.5), e = rand(.05, 1.5); sp.push(Math.sin(a) * Math.cos(e) * 40, Math.sin(e) * 40, -Math.cos(a) * Math.cos(e) * 40); } sg.setAttribute('position', new T.Float32BufferAttribute(sp, 3));
   S.add(new T.Points(sg, new T.PointsMaterial({ color: '#fff3d6', size: 2.2, sizeAttenuation: false, fog: false, transparent: true, opacity: .85 })));
   const bulbs = []; // fairy lights
-  for (const [y, z, sag, ph] of [[5.4, -4.6, 1, 0], [6.3, -6.4, 1.3, 1]]) { const p = []; for (let i = 0; i <= 18; i++) { const u = i / 18, x = (u - .5) * 13, v = new T.Vector3(x, y - Math.sin(((u * 2) % 1) * Math.PI) * sag, z); p.push(v); if (i % 1 === 0) { const b = new T.Mesh(K.ball(.085, 10), new T.MeshBasicMaterial({ color: ['#ffd98f', '#ffb48a', '#fff0c9'][(i + ph) % 3] })); b.position.copy(v); b.position.y -= .1; b.ph = i; S.add(b); bulbs.push(b); } } S.add(new T.Line(new T.BufferGeometry().setFromPoints(new T.CatmullRomCurve3(p).getPoints(90)), new T.LineBasicMaterial({ color: '#17153c' }))); }
-  for (const x of [-6.5, 6.5]) S.add(K.mesh(new T.CylinderGeometry(.07, .09, 12, 8), '#241f4d', [x, 0, -4.7]));
+  for (const [y, z, sag, ph] of [[5.4, -4.6, 1, 0], [6.3, -6.4, 1.3, 1]]) { const p = []; for (let i = 0; i <= 18; i++) { const u = i / 18, x = (u - .5) * 13, v = new T.Vector3(x, y - Math.sin(((u * 2) % 1) * Math.PI) * sag, z); p.push(v); if (i % 1 === 0) { const b = new T.Mesh(K.ball(.085, 10), new T.MeshBasicMaterial({ color: ['#ffd34d', '#ff5c8d', '#fff0c9'][(i + ph) % 3] })); b.position.copy(v); b.position.y -= .1; b.ph = i; S.add(b); bulbs.push(b); } } S.add(new T.Line(new T.BufferGeometry().setFromPoints(new T.CatmullRomCurve3(p).getPoints(90)), new T.LineBasicMaterial({ color: '#071f30' }))); }
+  for (const x of [-6.5, 6.5]) S.add(K.mesh(new T.CylinderGeometry(.07, .09, 12, 8), '#071f30', [x, 0, -4.7]));
 
   /* cast */
   const k = .84, HZ = -3.75; // cake size, and where he sits
@@ -87,7 +87,7 @@ export function createStage(host) {
       gsap.to(knife.rotation, { y: a, duration: .5 }); guide.rotation.y = a; guide.position.set(cake.position.x + Math.cos(a) * K.CAKE_R * k / 2, .975 * k, cake.position.z - Math.sin(a) * K.CAKE_R * k / 2); guide.scale.x = k; guide.on = true;
       if (!i) knife.position.set(p.x + 1, 2.6, p.z + 1.5); await to(knife.position, { ...p, y: 1.2, duration: .6, ease: 'power2.out' });
     },
-    cut(i, t) { knife.position.y = 1.2 - t * 1.18; if (t > .3 && Math.random() < .25) burst(knife.position.clone().add(new T.Vector3(0, .6, .7)), 1, ['#f0c48a', '#dcc4fb'], .5); },
+    cut(i, t) { knife.position.y = 1.2 - t * 1.18; if (t > .3 && Math.random() < .25) burst(knife.position.clone().add(new T.Vector3(0, .6, .7)), 1, ['#f0c48a', '#ff7aa5'], .5); },
     async cutDone(i) { guide.on = false; const a = [K.A0, K.A1][i] * Math.PI / 180; guide.material.opacity = 1; guide.material.color.set('#7a4a8a'); guide.scale.z = .35; if (i) guide.material.opacity = 0; await to(knife.position, { y: 1.6, duration: .35 }); guide.material.color.set('#fffbe8'); guide.scale.z = 1; },
     async serve() {
       gsap.to(knife.position, { x: 4, y: 2, z: 4, duration: .6, onComplete: () => knife.visible = false });
@@ -101,10 +101,10 @@ export function createStage(host) {
     async refuse() { him.face('flat'); gsap.to(fork.position, { z: '+=.35', duration: .4 }); await him_({ lean: -.16, tilt: .05 }, .35); for (const v of [.42, -.42, .34, 0]) await him_({ look: v }, .19); him.face('smile'); gsap.to(him.brows.map(b => b.position), { y: .95, duration: .2 }); },
     async lower() { gsap.to(him.brows.map(b => b.position), { y: .88, duration: .3 }); await Promise.all([to(fork.position, { x: 1.7, y: .3, z: 3.3, duration: .7 }), him_({ lean: 0, tilt: 0 }, .6)]); fork.visible = false; },
     async offer() { him.arms[0].visible = false; fork2.visible = true; fork2.bite.visible = true; put(fork2, toHer, 0); fork2.rotation.set(0, Math.PI, 0); him_({ lean: .24, look: 0, tilt: .06 }, 1.4); him.face('open', true); const o = { t: 0 }; await to(o, { t: 1, duration: calm ? .6 : 1.9, ease: 'power1.inOut', onUpdate: () => { put(fork2, toHer, o.t); fork2.rotation.x = -.2 * o.t; } }); },
-    async herBite() { gsap.to(eye, { bob: -.16, duration: .14, yoyo: true, repeat: 5 }); fork2.bite.visible = false; burst(fork2.position.clone(), 12, ['#f0c48a', '#dcc4fb', '#d9476a'], .55); him.face('smile', true); await wait(900); const o = { t: 1 }; him_({ lean: 0, tilt: 0 }, 1.1); await to(o, { t: 0, duration: 1, onUpdate: () => put(fork2, toHer, o.t) }); fork2.visible = false; him.arms[0].visible = true; eye.bob = 0; },
+    async herBite() { gsap.to(eye, { bob: -.16, duration: .14, yoyo: true, repeat: 5 }); fork2.bite.visible = false; burst(fork2.position.clone(), 12, ['#f0c48a', '#ff7aa5', '#d9476a'], .55); him.face('smile', true); await wait(900); const o = { t: 1 }; him_({ lean: 0, tilt: 0 }, 1.1); await to(o, { t: 0, duration: 1, onUpdate: () => put(fork2, toHer, o.t) }); fork2.visible = false; him.arms[0].visible = true; eye.bob = 0; },
     openWide() { him.face('open', true); him_({ lean: .16 }, .5); },
     feedReal(t) { put(fork, toHim, t); fork.rotation.x = .1 * t; fork.rotation.y = .22 * (1 - t); },
-    async hisBite() { fork.bite.visible = false; him.dab.visible = true; burst(fork.position.clone(), 10, ['#f0c48a', '#dcc4fb'], .5); gsap.to(fork.position, { x: 1.2, y: .8, z: 2.6, duration: .8 }); await chewHim(1700); him.face('smile', true); him_({ lean: 0 }, .5); },
+    async hisBite() { fork.bite.visible = false; him.dab.visible = true; burst(fork.position.clone(), 10, ['#f0c48a', '#ff7aa5'], .5); gsap.to(fork.position, { x: 1.2, y: .8, z: 2.6, duration: .8 }); await chewHim(1700); him.face('smile', true); him_({ lean: 0 }, .5); },
 
     /* ---- the crime ---- */
     async paw() { look(cam.aspect > 1 ? { x: .4, tx: .9, ty: 1.1, tz: -.4 } : { x: .8, tx: 1.5, ty: .8, tz: .2 }, .9); him.face('smile'); him_({ look: 0 }); cat.rotation.y = 0; const p = plate.position; await to(cat.position, { x: 2.75, z: p.z - .1, y: -1.75, duration: .6 }); cat.rotation.y = -Math.PI / 2; await to(cat.position, { x: 2.75, y: -.98, duration: .9 }); const w = cat.paws[1]; gsap.to(cat.paws.map(x => x.position), { y: 1.02, duration: .3 }); await to(w.position, { z: 1, duration: .8, ease: 'power1.inOut' }); await to(w.position, { z: 1.12, duration: .16, yoyo: true, repeat: 1 }); },

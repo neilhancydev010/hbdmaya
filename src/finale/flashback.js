@@ -2,7 +2,7 @@
 import gsap from 'gsap';
 import { h, to, wait, say, calm } from '../lib/ui.js';
 import { sfx } from '../lib/audio.js';
-import { makeCat } from '../cat/cat.js';
+import { makeOldCat as makeCat } from '../oldcat/cat.js';
 export function drawOldCake(c, x, y) { // simplified from last year's drawCake()
   const rr = (a, b, w, k, r, f) => { c.fillStyle = f; c.beginPath(); c.roundRect(a, b, w, k, r); c.fill(); }, drip = (w, top, ds, col) => { c.fillStyle = col; c.beginPath(); c.ellipse(x, top, w / 2 + 3, 11, 0, 0, 7); c.fill(); ds.forEach(([o, k]) => { c.beginPath(); c.roundRect(x - w / 2 + o * w - 5, top, 10, k + 6, 5); c.fill(); }); };
   rr(x - 81, y + 36, 162, 74, 9, '#fbe6cf'); drip(162, y + 36, [[.08, 17], [.2, 11], [.33, 19], [.46, 9], [.59, 15], [.72, 13], [.84, 18], [.93, 10]], '#f0e8ff');
