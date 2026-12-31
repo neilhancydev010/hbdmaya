@@ -71,8 +71,8 @@ export function hold({ ms = 1700, hintText, onMove }) {
   return new Promise(done => {
     const pad = button('', 'pad'); pad.setAttribute('aria-label', hintText); document.body.append(pad); pad.focus({ preventScroll: true });
     const un = hint(hintText, 'press'); let on = false, t = 0, last = performance.now(), raf;
-    pad.onpointerdown = () => on = true; pad.onpointerup = pad.onpointercancel = pad.onpointerleave = () => on = false;
-    pad.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') on = true; }; pad.onkeyup = () => on = false; pad.oncontextmenu = e => e.preventDefault();
-    (function loop(now) { const dt = Math.min(60, now - last); last = now; t = clamp(t + (on ? dt / ms : -dt / ms / 4)); onMove(t, on); if (t >= 1) { pad.remove(); un(); return done(); } raf = requestAnimationFrame(loop); })(last);
+    pad.onpointerdown = () => { on = true; t = clamp(t + .09); }; pad.onpointerup = pad.onpointercancel = pad.onpointerleave = () => on = false;
+    pad.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { on = true; if (!e.repeat) t = clamp(t + .09); } }; pad.onkeyup = () => on = false; pad.oncontextmenu = e => e.preventDefault();
+    (function loop(now) { const dt = Math.min(60, now - last); last = now; t = clamp(t + (on ? dt / ms : -dt / ms / 12)); onMove(t, on); if (t >= 1) { pad.remove(); un(); return done(); } raf = requestAnimationFrame(loop); })(last);
   });
 }
